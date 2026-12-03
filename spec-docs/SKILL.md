@@ -22,7 +22,7 @@ Each document stays at its own level. These are the defaults; an explicit projec
 | Document | Contains | Leaves out |
 |---|---|---|
 | PRD | Problem, goal, what changes for users, scope and exclusions, evidence of success, stages. Readable in a few minutes. | Technical solutions and detailed requirements |
-| Requirements | Business and functional decisions and requirements, more detailed than the PRD. Each criterion says how it is checked in the same terms: an automated test, a check of the running product, a review. | Libraries, protocols, function, type, file and directory names |
+| Requirements | Business and functional decisions and requirements, more detailed than the PRD. Each criterion says how it is checked: an automated test or a check of the running product. | Libraries, protocols, function, type, file and directory names |
 | Solution design | Every technical decision: the requirements restated in precise technical language, with mechanisms, data and error semantics, and verification. Library, option and SQL names are fine. | Concrete paths, file names, function and type names; the implementer chooses them |
 
 One thought at the three levels:
@@ -38,7 +38,7 @@ PRD → requirements → solution design is the direction of justification. Tech
 ## Start with the requested work
 
 1. Identify whether the user wants a new draft, a review, or a revision, and which document or work item is in scope. A review returns findings unless edits are requested. A request for one document does not require producing all three.
-2. Read existing relevant documents and project instructions. Use the project's templates, naming, language, and lifecycle where available. Apply this skill to their content rather than imposing new headings. A local domain skill can supply stricter project conventions.
+2. Read existing relevant documents and project instructions. Use the project's templates, naming, language, and lifecycle where available. Apply this skill to their content rather than imposing new headings, except in a requirements document, which always takes the layout and rules of the requirements guide; project conventions add to them. A local domain skill can supply stricter project conventions.
 3. Split mixed sources by level. Tickets and notes often hold product intent, behaviour and implementation detail side by side: assign each consequential statement to the PRD, the requirements or the SD and restate it in that document's language. An implementation detail from a ticket becomes an SD decision, not a requirement.
 4. Establish the sources and current decisions. Read linked source material needed for consequential claims; if unavailable, identify the gap. Read implementation code when an SD depends on existing behaviour. Verify where that code lives rather than inventing workspace paths. Search by concept, under the names the codebase and its glossary might use, before stating that something is missing; find the closest existing analog of what the work builds and read it end to end, and record what you find as Observed. An option that adds a second mechanism for the same thing names that as a cost.
 5. Read the relevant guide: [PRD](references/prd.md), [requirements](references/requirements.md), or [solution design](references/solution-design.md).
@@ -46,9 +46,7 @@ PRD → requirements → solution design is the direction of justification. Tech
 For a new project without conventions, use the user's language and Markdown, and this default layout:
 
 - `docs/specs/<id>-<slug>/PRD.md`, `requirements.md` and `solution-design.md`, where `<id>` is the tracker id of the initiative when one exists. Several work items share the requirements and design files, each in its own section with an anchor.
-- Stable IDs per work item: `<item>-R01` for requirements and `<item>-AC01` for acceptance criteria, kept across revisions.
-- Shared sections for criteria that every work item must meet and for cross-cutting rules, written once and cited by ID instead of copied into each item.
-- A table per work item with the criterion, its condition and how it is checked.
+- The requirements in the layout of the [requirements guide](references/requirements.md): shared requirements written once, and per work item its requirements, acceptance criteria and excluded shared requirements, with stable IDs.
 
 Use only the files needed. Place standalone documents in the requested output location.
 
@@ -60,6 +58,8 @@ Distinguish these states in the prose or a small decision/open-question list:
 - **Observed:** behaviour verified in code, an experiment, or an existing product. It describes the current system, not automatically the desired product.
 - **Proposed:** a recommendation with reasoning, awaiting a decision. Use this for suggested metrics, scope, or architecture that has not been accepted.
 - **Open:** missing information, with the consequence of leaving it unresolved and the next action needed.
+
+In a requirements document these states take the fixed form the requirements guide gives them, which adds a Default: a choice the work may build on until the owner decides.
 
 A plausible explanation is not evidence of a stakeholder's intent. Preserve a sourced choice even when its rationale is unknown; say the rationale is unavailable rather than inventing one. Schema names and prototype capabilities are evidence about an implementation, not authority for business rules.
 
@@ -79,7 +79,7 @@ An implementer reads every sentence as something to satisfy, so write only what 
 - **Branch on the set.** For a set whose members change without a revision of the specification, write the rule for all, some or none of its members ("every source in the catalogue"), not for today's members ("both sources").
 - **An honest unknown.** A value nobody has decided is Open, as described in the evidence states above. A default is written only when a source sets it, the code shows it (Observed) or it is labelled Proposed.
 
-Keep stable requirement and decision IDs where they support cross-references; retain existing IDs when editing. For small documents, section links are enough. Mark removed or superseded referenced items rather than reusing their IDs for a different meaning.
+Keep stable requirement and decision IDs where they support cross-references; retain existing IDs when editing. Requirements and criteria always carry IDs; in a small PRD or SD, section links are enough. Mark removed or superseded referenced items rather than reusing their IDs for a different meaning.
 
 When revising, follow changed claims through the affected requirements, design, and linked work. Check additions and changed meanings as well as deletions. Update authorized dependent documents; report anything inaccessible or outside the requested edit scope as needing reconciliation. Preserve the project's language and vocabulary, including exact contract terms.
 
