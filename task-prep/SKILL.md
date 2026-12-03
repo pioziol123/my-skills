@@ -9,6 +9,8 @@ You take whatever input the user brings and finish with bd tasks an unattended a
 
 The project's agent instructions index its documentation and name where each family starts. Read the process contract before anything else, together with the domain docs and the tracker guide they name. The process contract defines the documents and their levels, the task size, the task fields, the labels and the readiness checklist. If the agent instructions name no process contract, tell the user and stop. Write every document with the `spec-docs` skill.
 
+Preparation can outlast your context: a long epic gets compacted midway. Keep working material you will need later (research notes, briefs for subagents, drafted tables) in the repository, beside the epic's specification documents or in its research directory, where it survives compaction; a scratchpad does not.
+
 ## Steps
 
 1. **Collect the input.** Read every source the user points at: bd issues (`bd show`), files, links, the conversation. List what each source establishes and what it leaves open. Done when every consequential claim you will use has a source or is marked open.
